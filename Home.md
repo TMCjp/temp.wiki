@@ -33,3 +33,17 @@ for i in $(ls /home/ubuntu/jiangp/hfid_seq/new_workflow/results/2_trimmed_output
   done
 
 
+#!/bin/bash
+cd /home/ubuntu/jiangp/hfid_seq/new_workflow/results/4_aligned_sequences/aligned_bam
+
+dirlist=$(ls -t ./*.bam | tr '\n' ' ')
+echo $dirlist
+
+featureCounts -a /home/ubuntu/jiangp/hfid_seq/new_workflow/annotation/gencode.vM12.annotation.gtf -o /home/ubuntu/jiangp/hfid_seq/new_workflow/results/5_final_counts/final_counts.txt -g 'gene_name' -T 4 $dirlist
+
+
+
+#!/bin/bash
+cd /home/ubuntu/jiangp/hfid_seq/new_workflow/
+
+multiqc results --outdir results/6_multiQC
